@@ -66,7 +66,7 @@ code { font-size:.9em; background:var(--chip); padding:1px 5px; border-radius:5p
 <tbody>
 <tr>
 <td><strong>Steps</strong> (Health Connect, only if you allow it)</td>
-<td>To show your daily steps next to your target. Read when you open the app; not stored.</td>
+<td>To show your daily steps next to your target and in Insights. Read when a screen needs them; not stored.</td>
 </tr>
 <tr>
 <td><strong>Sleep</strong> (Health Connect, only if you allow it)</td>
@@ -74,7 +74,7 @@ code { font-size:.9em; background:var(--chip); padding:1px 5px; border-radius:5p
 </tr>
 <tr>
 <td><strong>Usage access</strong> (only if you turn it on in Android's settings)</td>
-<td>To show screen time and the apps you use, from Android's own usage statistics. Nityam keeps daily totals and per-app totals, not a log of each use.</td>
+<td>To show screen time, the apps you use and your phone-free mornings and evenings, from Android's own usage statistics. For each day Nityam keeps the totals, an estimate of unlocks, the times the phone was in use, and for each app its name, total time and number of opens. It reads these when you open the app and about twice a day in the background, because Android keeps the details for only about a week.</td>
 </tr>
 <tr>
 <td><strong>Notifications</strong></td>
@@ -98,11 +98,13 @@ code { font-size:.9em; background:var(--chip); padding:1px 5px; border-radius:5p
 <p><strong>Photos.</strong> A check-in photo is taken with your phone's own camera app and kept in Nityam's private storage. Nityam has no camera permission and does not read your gallery.</p>
 <p><strong>City.</strong> You can pick a city from a list so sunrise times are right. Nityam has no location permission.</p>
 <h2>What is stored, and where</h2>
-<p>Habits and check-ins (with optional photos), sleep, exercise, water, tea, sunlight, meals, supplements, mood and journal notes, focus sessions, recreation, to-dos, day types, phone-usage totals and your settings are kept in the app's private storage on this phone. Android's automatic cloud backup is turned off for this app.</p>
+<p>Habits and check-ins (with optional photos), sleep (including imported nights), exercise, water, tea, sunlight, meals, supplements, mood and journal notes, focus sessions, recreation, to-dos, day types, phone-usage totals and your settings are kept in the app's private storage on this phone. Android's automatic cloud backup is turned off for this app.</p>
 <h2>Backups and exports</h2>
-<p>They are written only when you ask, to a place you choose. Journal text, phone usage and photos are left out unless you tick them. A backup can be locked with a password (AES-256); Nityam does not store that password, so a forgotten one cannot be recovered. If the place you choose is a cloud folder, that service's own terms apply to the file.</p>
+<p>They are written only to a place you choose: when you ask, or every week if you turn on automatic backup. Journal text and photos are left out unless you tick them; phone usage is left out unless you tick it, and is never part of an automatic backup.</p>
+<p>A backup can be locked with a password (AES-256). Nityam does not keep the password of a backup you make yourself. The password for automatic backups is kept on this phone, encrypted with a key held in Android's Keystore, so that the weekly file can be locked without asking you. A forgotten password cannot be recovered.</p>
+<p>If you choose a cloud folder, or use "Send to Drive", that service's own terms apply to the file.</p>
 <h2>Deleting</h2>
-<p><strong>Settings › Your data › Delete data</strong> removes the parts you choose, or everything. Uninstalling the app removes all of it. You can take back Usage access in Android's settings, and steps or sleep in Health Connect, at any time.</p>
+<p><strong>Settings › Your data › Delete data</strong> removes the records you choose, or all of them. <strong>Reset Nityam</strong> also clears your settings, photos, reminders and backup-folder access. If you have restored a backup, Nityam keeps one private copy of what was there before, so the restore can be undone; Delete data does not remove that copy, Reset Nityam does. Uninstalling the app removes everything it keeps. Backup files you saved elsewhere stay until you delete them. You can take back Usage access in Android's settings, and steps or sleep in Health Connect, at any time.</p>
 <h2>Children</h2>
 <p>Nityam is not directed at children.</p>
 <h2>Changes</h2>
