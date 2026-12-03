@@ -87,9 +87,9 @@ code { font-size:.9em; background:var(--chip); padding:1px 5px; border-radius:5p
 @media (max-width:560px) { .hero { flex-direction:column; align-items:flex-start; gap:16px; padding-top:20px; } .hero svg, .hero img { width:84px; height:84px; }
   article { padding:4px 16px 16px; } .shots img { width:44vw; }
   .vid-label { left:10px; bottom:10px; gap:6px; padding:6px 14px 6px 10px; font-size:.85rem; } .vid-label svg { width:16px; height:16px; } }
-</style></head><body><div class="wrap"><header class="top"><a href="/"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A35D6"/><stop offset="1" stop-color="#2A1585"/></linearGradient><linearGradient id="s" gradientUnits="userSpaceOnUse" x1="300" y1="690" x2="724" y2="334"><stop offset="0" stop-color="#FF8A2B"/><stop offset="1" stop-color="#FFC24A"/></linearGradient></defs><rect width="1024" height="1024" rx="232" fill="url(#g)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="92"><path d="M300 584 C300 702 424 718 478 604 L546 420 C600 306 724 322 724 440" stroke="url(#s)"/><path d="M300 716 V440 C300 322 424 306 478 420 L546 604 C600 718 724 702 724 584 V308" stroke="#fff"/></g></svg>Nitya App Studio</a></header><article><h1>MoneyGlance: Privacy Policy</h1>
-<p><em>Last updated: 1 December 2026</em></p>
-<p>MoneyGlance ("Where is my money?") is a personal finance app by Nitya. This policy explains what
+</style></head><body><div class="wrap"><header class="top"><a href="/"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A35D6"/><stop offset="1" stop-color="#2A1585"/></linearGradient><linearGradient id="s" gradientUnits="userSpaceOnUse" x1="300" y1="690" x2="724" y2="334"><stop offset="0" stop-color="#FF8A2B"/><stop offset="1" stop-color="#FFC24A"/></linearGradient></defs><rect width="1024" height="1024" rx="232" fill="url(#g)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="92"><path d="M300 584 C300 702 424 718 478 604 L546 420 C600 306 724 322 724 440" stroke="url(#s)"/><path d="M300 716 V440 C300 322 424 306 478 420 L546 604 C600 718 724 702 724 584 V308" stroke="#fff"/></g></svg>Nitya App Studio</a></header><article><h1>MoneyGlance — Privacy Policy</h1>
+<p><em>Last updated: 3 December 2026</em></p>
+<p>MoneyGlance ("Where is my money?") is a personal finance app by Nitya App Studio. This policy explains what
 happens to your information when you use the app.</p>
 <h2>The short version</h2>
 <p>What you record stays on your phone unless you back it up, export it or sync it to a place you
@@ -119,12 +119,14 @@ It does not connect to your bank. We never see your data.</p>
   off in Settings → Privacy, or remove the SMS permission in Android settings.</li>
 <li><strong>Sharing a message:</strong> if you <em>share</em> a bank message to MoneyGlance, or paste one in, the app reads only
   that text, in memory, to fill in the amount, merchant and date. The message itself is never saved.</li>
-<li><strong>From MessageLens (optional):</strong> if you also use MessageLens, our SMS app, you can let it pass its bank,
-  card and bill messages to MoneyGlance on your phone. Both apps must agree (MessageLens asks you), the
+<li><strong>From Message Lens (optional):</strong> if you also use Message Lens, our SMS app, you can let it pass its bank,
+  card and bill messages to MoneyGlance on your phone. Both apps must agree (Message Lens asks you), the
   messages never leave the phone, and they are handled exactly as above.</li>
 </ul>
 <h2>Receipt photos</h2>
-<p>If you scan a receipt or a fuel pump display, it is read on your phone by readers built into the app: Google's ML Kit
+<p>If you scan a receipt or a fuel pump display, the photo is taken with your phone's own camera app, or picked in
+Android's photo picker: MoneyGlance has no camera permission and does not browse your gallery. The photo is read on
+your phone by readers built into the app: Google's ML Kit
 text recognition and MoneyGlance's own digit reader. They run inside the app, not through Google Play services, and
 the app has no internet permission, so neither the photo nor any record of the reading can be sent anywhere.
 MoneyGlance does not keep the photo. If you crop it first, the cropped copy sits in the app's own cache, which no other
@@ -148,7 +150,8 @@ done by the storage app you chose (such as Google Drive), under that service's o
   (for example to email or Drive). You can protect backups with a password. They are then encrypted
   with AES-256, and the password cannot be recovered if you forget it.</li>
 <li><strong>Automatic weekly backup:</strong> if you turn it on, MoneyGlance writes a backup file to the folder you
-  picked, and keeps only the last four.</li>
+  picked, and keeps only the last four. Its password is kept on your phone, locked by Android's keystore, so the
+  backup can run without asking you.</li>
 <li><strong>Monthly PDF statement:</strong> saved or shared only when you ask.</li>
 </ul>
 <p>Where those files go after that is up to you and the service you chose.</p>
@@ -184,8 +187,12 @@ They are created on the device. No push service is used.</p>
 <td>Reading bank messages, as described above, only after you allow it</td>
 </tr>
 <tr>
-<td>Read money messages from MessageLens (optional)</td>
-<td>The MessageLens link above; only our own apps can use it</td>
+<td>Microphone (optional)</td>
+<td>Asking "Ask or fix" by voice, only while you speak; Android asks you first, and the recording is not kept</td>
+</tr>
+<tr>
+<td>Read money messages from Message Lens (optional)</td>
+<td>The Message Lens link above; only our own apps can use it</td>
 </tr>
 </tbody>
 </table>
