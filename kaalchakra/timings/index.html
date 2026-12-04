@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Kaalchakra works out its timings · Nitya App Studio</title><meta name="description" content="How Kaalchakra works out panchang dates and times, how they are checked against published panchangs, and what has been corrected.">
+<link rel="canonical" href="https://nityaappstudio.com/kaalchakra/timings/"><link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-180.png">
+<meta property="og:title" content="How Kaalchakra works out its timings · Nitya App Studio"><meta property="og:description" content="How Kaalchakra works out panchang dates and times, how they are checked against published panchangs, and what has been corrected.">
+<meta property="og:image" content="https://nityaappstudio.com/assets/logo-400.png"><meta property="og:url" content="https://nityaappstudio.com/kaalchakra/timings/"><meta name="twitter:card" content="summary">
+<style>
+:root { --bg:#f7f6fc; --card:#ffffff; --fg:#1f1b33; --muted:#565172; --accent:#5a35d6; --deep:#2a1585; --line:#e4e0f0;
+        --chip:#efeafd; --saffron:#e0731b; color-scheme:light; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg:#110f1c; --card:#1b1830; --fg:#f2f0fa; --muted:#bdb7d6; --accent:#a493ff; --deep:#d6ceff; --line:#2d2948; --chip:#28224a; --saffron:#ffb25e; color-scheme:dark; } }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif; }
+a { color:var(--accent); }
+.wrap { max-width:880px; margin:0 auto; padding:0 16px; }
+header.top { display:flex; align-items:center; gap:10px; padding:18px 0; }
+header.top a { display:flex; align-items:center; gap:10px; color:var(--fg); text-decoration:none; font-weight:700; }
+header.top svg { width:32px; height:32px; }
+.hero { padding:40px 0 28px; display:flex; gap:28px; align-items:center; }
+.hero svg { width:112px; height:112px; flex:none; border-radius:26px; box-shadow:0 10px 30px rgba(42,21,133,.25); }
+.hero h1 { font-size:clamp(2rem,6vw,3rem); line-height:1.1; margin:0 0 6px; letter-spacing:-.02em; }
+.hero p { margin:0; color:var(--muted); font-size:1.15rem; }
+.hero p.tagline, .app p.tagline { color:var(--deep); font-weight:600; margin:0 0 4px; }
+.bar { width:56px; height:6px; border-radius:3px; background:linear-gradient(90deg,#ff8a2b,#ffc24a); margin:12px 0; }
+h2 { font-size:1.35rem; margin:40px 0 14px; color:var(--deep); }
+.apps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:16px; }
+.app { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; display:flex; flex-direction:column; gap:10px; }
+.app img { width:64px; height:64px; border-radius:16px; display:block; }
+.app .icon { align-self:flex-start; }
+.app h3 { margin:0; font-size:1.15rem; }
+.app h3 span { color:var(--muted); font-weight:500; font-size:.95rem; }
+.app p { margin:0; color:var(--muted); flex:1; }
+.chip { align-self:flex-start; background:var(--chip); color:var(--accent); border-radius:999px; padding:2px 10px; font-size:.85rem; font-weight:600; }
+.app .links a { font-weight:600; }
+.promise { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; padding:0; margin:0; list-style:none; }
+.promise li { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+.promise b { display:block; }
+.promise span { color:var(--muted); font-size:.95rem; }
+footer { margin:48px 0 32px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:.92rem; }
+article { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:8px 24px 24px; margin:8px 0 0; }
+article h1 { font-size:1.8rem; line-height:1.2; color:var(--deep); }
+article h2 { margin-top:32px; }
+article .table, article table { display:block; overflow-x:auto; }
+table { border-collapse:collapse; font-size:.95rem; margin:8px 0; }
+th, td { text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--line); }
+th { color:var(--muted); }
+code { font-size:.9em; background:var(--chip); padding:1px 5px; border-radius:5px; overflow-wrap:anywhere; }
+.hero img { width:112px; height:112px; flex:none; border-radius:26px; box-shadow:0 10px 30px rgba(42,21,133,.25); }
+.cta { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-top:16px !important; }
+.cta a { font-weight:600; }
+.play { background:#5a35d6; color:#fff !important; padding:8px 18px; border-radius:999px; text-decoration:none; }
+.gallery { position:relative; margin:4px 0 20px; }
+.shots { display:flex; gap:14px; overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--line) transparent; scroll-snap-type:x mandatory; padding:4px 2px 14px; }
+.gallery.more-right .shots { -webkit-mask-image:linear-gradient(to right,#000 82%,transparent); mask-image:linear-gradient(to right,#000 82%,transparent); }
+.gallery.more-left .shots { -webkit-mask-image:linear-gradient(to right,transparent,#000 12%); mask-image:linear-gradient(to right,transparent,#000 12%); }
+.gallery.more-left.more-right .shots { -webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 82%,transparent);
+  mask-image:linear-gradient(to right,transparent,#000 12%,#000 82%,transparent); }
+.nav { position:absolute; top:calc(50% - 29px); z-index:1; width:44px; height:44px; padding:0; display:flex; align-items:center; justify-content:center;
+       border-radius:50%; border:1px solid var(--line); background:var(--card); color:var(--fg); cursor:pointer; box-shadow:0 4px 14px rgba(20,10,60,.22); }
+.nav:hover { color:var(--accent); }
+.nav:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+.nav[hidden] { display:none; }
+.nav.prev { left:-6px; } .nav.next { right:-6px; }
+.hint { display:none; margin:-14px 0 20px; color:var(--muted); font-size:.9rem; }
+@media (hover:none) { .hint { display:block; } }
+.vid { position:relative; display:block; max-width:720px; aspect-ratio:16/9; border-radius:18px; overflow:hidden; margin:4px 0 6px;
+       border:1px solid var(--line); background:#000; }
+.vid img { width:100%; height:100%; object-fit:cover; display:block; }
+.vid iframe { width:100%; height:100%; border:0; display:block; }
+.vid:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.vid-label { position:absolute; left:16px; bottom:16px; display:flex; align-items:center; gap:8px; background:rgba(20,10,40,.82); color:#fff;
+             padding:10px 20px 10px 14px; border-radius:999px; font-size:1.05rem; font-weight:700; transition:background .15s; }
+.vid:hover .vid-label, .vid:focus-visible .vid-label { background:#5a35d6; }
+.vid-note { margin:0 0 24px; color:var(--muted); font-size:.88rem; }
+.shots a { flex:none; display:block; border-radius:18px; scroll-snap-align:start; cursor:zoom-in; }
+.shots a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.shots img { display:block; width:220px; height:auto; aspect-ratio:1/2; border-radius:18px; background:var(--card); border:1px solid var(--line); }
+/* A screenshot opened large: the dialog fills the window; the picture as big as fits, with its caption. */
+.lightbox { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0;
+            background:transparent; color:#fff; overflow:hidden; }
+.lightbox[open] { display:flex; align-items:center; justify-content:center; }
+.lightbox::backdrop { background:rgba(12,8,28,.94); }
+body:has(.lightbox[open]) { overflow:hidden; }
+.lightbox figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:12px; }
+.lightbox img { display:block; max-width:calc(100vw - 160px); max-height:calc(100vh - 90px); max-height:calc(100dvh - 90px);
+                width:auto; height:auto; border-radius:22px; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+.lightbox figcaption { font-size:.95rem; color:#e9e5fa; text-align:center; padding:0 16px; }
+.lb-btn { position:absolute; width:48px; height:48px; padding:0; display:flex; align-items:center; justify-content:center; border-radius:50%;
+          border:1px solid rgba(255,255,255,.25); background:rgba(30,22,60,.75); color:#fff; cursor:pointer; }
+.lb-btn:hover { background:#5a35d6; }
+.lb-btn:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+.lb-close { top:16px; right:16px; }
+.lb-prev { left:20px; top:calc(50% - 24px); } .lb-next { right:20px; top:calc(50% - 24px); }
+/* Home: the whole card opens the app's page; its own links (Play, the video, privacy) keep theirs. */
+.app { position:relative; transition:border-color .15s, box-shadow .15s; }
+.app:hover { border-color:var(--accent); box-shadow:0 8px 24px rgba(42,21,133,.14); }
+.app h3 a::after { content:""; position:absolute; inset:0; border-radius:18px; }
+.app h3 a:focus-visible { outline:none; }
+.app:has(h3 a:focus-visible) { outline:2px solid var(--accent); outline-offset:3px; }
+.app a.chip, .app .watch, .app .links a { position:relative; z-index:1; }
+.watch { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; font-weight:600; text-decoration:none; }
+.watch svg { flex:none; width:26px; height:26px; }
+.watch:hover span { text-decoration:underline; }
+.shots:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:18px; }
+.about { padding:8px 24px 20px; }
+.about h2 { font-size:1.1rem; margin:26px 0 6px; }
+.about ul { margin:0; padding-left:1.2em; }
+.about li { margin:4px 0; }
+.about li::marker { color:var(--saffron); }
+.faq details { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 16px; margin:0 0 8px; }
+.faq summary { font-weight:600; cursor:pointer; }
+.faq details[open] summary { color:var(--deep); }
+.faq details p { margin:8px 0 2px; color:var(--muted); }
+.early { font-size:.95rem; }
+.more { display:flex; flex-wrap:wrap; gap:12px; }
+.more a { display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 16px 10px 10px;
+          color:var(--fg); text-decoration:none; font-weight:600; }
+.more img { width:40px; height:40px; border-radius:10px; }
+.app h3 a { color:inherit; text-decoration:none; }
+@media (max-width:560px) { .hero { flex-direction:column; align-items:flex-start; gap:16px; padding-top:20px; } .hero svg, .hero img { width:84px; height:84px; }
+  article { padding:4px 16px 16px; } .shots img { width:44vw; }
+  .lightbox figure { padding:68px 0 80px; }
+  .lightbox img { max-width:calc(100vw - 24px); max-height:calc(100vh - 200px); max-height:calc(100dvh - 200px); }
+  .lb-close { top:12px; right:12px; }
+  .lb-prev, .lb-next { top:auto; bottom:16px; } .lb-prev { left:calc(50% - 60px); } .lb-next { right:calc(50% - 60px); }
+  .vid-label { left:10px; bottom:10px; gap:6px; padding:6px 14px 6px 10px; font-size:.85rem; } .vid-label svg { width:16px; height:16px; } }
+</style></head><body><div class="wrap"><header class="top"><a href="/"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A35D6"/><stop offset="1" stop-color="#2A1585"/></linearGradient><linearGradient id="s" gradientUnits="userSpaceOnUse" x1="300" y1="690" x2="724" y2="334"><stop offset="0" stop-color="#FF8A2B"/><stop offset="1" stop-color="#FFC24A"/></linearGradient></defs><rect width="1024" height="1024" rx="232" fill="url(#g)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="92"><path d="M300 584 C300 702 424 718 478 604 L546 420 C600 306 724 322 724 440" stroke="url(#s)"/><path d="M300 716 V440 C300 322 424 306 478 420 L546 604 C600 718 724 702 724 584 V308" stroke="#fff"/></g></svg>Nitya App Studio</a></header><article><h1>How Kaalchakra works out its timings</h1>
+<p>Kaalchakra works out every date and time on your phone, for the place you choose, without going online. This page says
+how, how it is checked against published panchangs, where it can still differ, and what has been corrected.</p>
+<h2>Two parts: the sky, and the rules</h2>
+<p>A panchang has two parts, and each is checked on its own.</p>
+<ul>
+<li><strong>The sky.</strong> Sunrise and sunset, moonrise and moonset, and when each tithi, nakshatra, yoga and karana begins and
+  ends. These are astronomy: they depend only on the date and your place.</li>
+<li><strong>The rules.</strong> Which day a festival or vrat is kept. A festival is tied to a tithi, but a tithi rarely lines up with
+  a day, so each festival has a rule saying which part of the day counts: sunrise, the forenoon, midday, the
+  afternoon, the evening (pradosh), midnight, or moonrise for Sankashti. Traditions keep some festivals on different
+  days, so the rules follow the tradition you pick.</li>
+</ul>
+<h2>The sky</h2>
+<ul>
+<li>A panchang day runs from one sunrise to the next, at your place: a listed city, or your own location.</li>
+<li>Times are your place's local time. Moonrise and moonset are for the Moon's centre, as published panchangs give them.</li>
+<li>Nakshatra and yoga are sidereal, with the Lahiri (Chitrapaksha) ayanamsa, the one used by most Indian panchangs.</li>
+<li>Years from 1976 to 2076 are supported.</li>
+</ul>
+<h2>The rules</h2>
+<ul>
+<li><strong>Your tradition decides the months and the festivals.</strong> Months end at Amavasya (Amant: Maharashtra, Gujarat, the
+  South) or at Purnima (Purnimant: North India); Tamil Nadu, Bengal, Kerala, Odisha, Assam, Punjab and Nepal follow
+  their solar months where they do. Pick yours in Settings; you can also show another tradition's festivals beside yours.</li>
+<li><strong>A tithi current at two sunrises</strong> counts on the first of the two days, unless the festival's own rule says
+  otherwise. A tithi that begins and ends between two
+  sunrises (a skipped tithi) still gets a day, so a yearly reminder on it is never lost.</li>
+<li><strong>Ekadashi</strong> follows the Smarta rule by default; a switch in Settings gives the Vaishnava dates instead.</li>
+<li><strong>Personal dates by tithi</strong>, such as a shraddha, are kept on the day the tithi holds in the afternoon (aparahna).</li>
+<li><strong>Muhurtas</strong> (wedding, house-warming, property, vehicle) use panchang shuddhi only: the planets, month, weekday,
+  tithi, nakshatra, yoga and karana. Lagna and personal horoscopes are not part of them. Please confirm a muhurta
+  with your purohit.</li>
+</ul>
+<h2>How it is checked</h2>
+<p>The dates and times were compared with Drik Panchang's published lists and day pages, which give every festival and,
+for muhurtas, a verdict for every day of the year. Rules were tuned on some years and then tested on years and cities
+they had not been tuned on.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Festival dates, Pune (Marathi list), 2,354 dates in 31 years from 1976 to 2031</td>
+<td>99.5% the same day</td>
+</tr>
+<tr>
+<td>Festival dates, New Delhi, Hyderabad, Bengaluru, Ahmedabad, 2,846 dates over 12 years</td>
+<td>99.3% the same day</td>
+</tr>
+<tr>
+<td>Mumbai, Nagpur, Sambhajinagar and Hyderabad, 2026–2027, 322 dates</td>
+<td>All the same</td>
+</tr>
+<tr>
+<td>New York, London and Sydney, 2026, 120 dates</td>
+<td>All the same</td>
+</tr>
+<tr>
+<td>Sunrise, sunset, tithi, nakshatra, yoga and karana times, 14 day pages in six cities</td>
+<td>Within 3 minutes</td>
+</tr>
+<tr>
+<td>Moonrise and moonset on the same pages</td>
+<td>Within 4 minutes</td>
+</tr>
+<tr>
+<td>A second, independent astronomy calculation, every day 1976–2076 in 8 cities</td>
+<td>Sunrise and tithi agree on all 295,128 city-days</td>
+</tr>
+<tr>
+<td>Every tradition's festivals, every year 1976–2076</td>
+<td>Each annual festival falls once a year, in its season</td>
+</tr>
+<tr>
+<td>Wedding muhurta, Pune and Delhi, 2,922 days</td>
+<td>98.9–99.7% of days get the same verdict</td>
+</tr>
+<tr>
+<td>House-warming muhurta, the same days</td>
+<td>99.7–99.9%</td>
+</tr>
+<tr>
+<td>Property and vehicle purchase muhurta, the same days</td>
+<td>Property 99.9–100%, vehicle 99.2–99.8%</td>
+</tr>
+</tbody>
+</table>
+<p>These checks are kept as automatic tests, so a change that breaks a date is caught before it reaches you.</p>
+<h2>Where it can still differ</h2>
+<ul>
+<li><strong>About 1 date in 170</strong> is a day off from Drik's lists, each a single festival in a single year with no rule that
+  would fix it without breaking others. Sometimes Drik's own lists disagree with each other (Durga Ashtami 2020 is
+  23 October in its Gujarati list and 24 October in its North Indian and Telugu ones).</li>
+<li><strong>Local custom.</strong> Your temple or family may keep a festival on another day. Dates a temple announces, such as
+  Bonalu, are not calculated and not shown.</li>
+<li><strong>Years after 2031</strong> rest on the astronomy checks alone: published lists for them are not available yet.</li>
+<li><strong>Wedding muhurtas</strong> can differ on the day Venus counts as risen or set; where Drik's own boundary moves between
+  years, the app leaves the day out rather than show one Drik rules out.</li>
+</ul>
+<h2>Corrections</h2>
+<p>Newest first. Each correction is also a test, so it stays fixed.</p>
+<ul>
+<li><strong>3 December 2026.</strong> A shraddha or other personal date by tithi is now kept on the day the tithi holds in the
+  afternoon, not the day it is current at sunrise. When the tithi begins before the afternoon, that is a day earlier:
+  Chaitra Shukla Saptami 2026 is 24 March, not 25 March.</li>
+<li><strong>1 December 2026.</strong> A tithi skipped on the first or last day of a paksha had no date, so a yearly reminder,
+  birthday or shraddha on it was missing that year (13 cases in 2024–2027). Every lunar month now has a day for all 30
+  tithis.</li>
+<li><strong>1 December 2026.</strong> With the app left open over midnight, Today could still show yesterday; and widgets changed day
+  at the phone's midnight rather than your city's. Both now follow your city's midnight.</li>
+<li><strong>29 November 2026.</strong> For cities abroad with summer time, every date was worked out with the clock offset of the
+  day you were looking, so a date could move depending on the season you looked in. Dates now use the city's standard
+  time; reminders still ring by the clock.</li>
+<li><strong>29 November 2026.</strong> Datta Jayanti was missing in 1983 at Srinagar, where its Purnima was skipped; the same gap
+  is now closed for every festival.</li>
+<li><strong>29 November 2026.</strong> On 8 November 2026 Diwali (Lakshmi Puja) was hidden behind Narak Chaturdashi on the same day;
+  both now show.</li>
+<li><strong>13 November 2026.</strong> Kartiki (Devutthana) Ekadashi 2026 was labelled "Kartik Shukla Dashami", because Ekadashi
+  begins after sunrise that day. The date was right; festivals are now labelled with their own tithi.</li>
+<li><strong>9–12 November 2026.</strong> Moonrise and moonset were timed at the Moon's upper edge rather than its centre, about
+  4 minutes early, and a moonset after midnight was left blank. Both fixed.</li>
+<li><strong>9–12 November 2026.</strong> Festival rules aligned with the published lists:</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Festival</th>
+<th>Rule now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Holika Dahan</td>
+<td>At pradosh; if Bhadra lasts past midnight, the next evening only when Purnima lasts at least 7/8 of the next day. North Indian Holi is the day after</td>
+</tr>
+<tr>
+<td>Dussehra</td>
+<td>The Shravana preference does not apply when the day before had Dashami for its whole afternoon</td>
+</tr>
+<tr>
+<td>Sarva Pitri Amavasya</td>
+<td>By the afternoon (aparahna)</td>
+</tr>
+<tr>
+<td>Guru Purnima, Nag Panchami, Pola, Atla Taddi</td>
+<td>The first day the tithi is current at sunrise</td>
+</tr>
+<tr>
+<td>Govardhan Puja, Ghatasthapana</td>
+<td>The later day only if the tithi lasts three muhurtas past its sunrise</td>
+</tr>
+<tr>
+<td>Dhanteras</td>
+<td>The last day whose pradosh the tithi reaches</td>
+</tr>
+<tr>
+<td>Vasant Panchami</td>
+<td>The first day the tithi reaches midday</td>
+</tr>
+<tr>
+<td>Vat Purnima</td>
+<td>The day the tithi is current at sunset, else at midday</td>
+</tr>
+<tr>
+<td>Vat Savitri (North), Shitala Satam</td>
+<td>By midday</td>
+</tr>
+<tr>
+<td>Varamahalakshmi</td>
+<td>The Friday on or before Shravana Purnima (it was the Friday before)</td>
+</tr>
+</tbody>
+</table>
+<h2>Found a difference?</h2>
+<p>Write to nitya.mobile.dev@gmail.com with the date, your city and tradition, the festival or time, and the panchang
+you compared with. Every report is checked against published sources, and corrections are listed here.</p><p><a href="/kaalchakra/">← Kaalchakra</a></p></article>
+<footer>© 2026 Nitya App Studio · <a href="mailto:nitya.mobile.dev@gmail.com">nitya.mobile.dev@gmail.com</a></footer></div></body></html>
