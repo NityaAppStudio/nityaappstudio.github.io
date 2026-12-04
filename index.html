@@ -72,7 +72,35 @@ code { font-size:.9em; background:var(--chip); padding:1px 5px; border-radius:5p
              padding:10px 20px 10px 14px; border-radius:999px; font-size:1.05rem; font-weight:700; transition:background .15s; }
 .vid:hover .vid-label, .vid:focus-visible .vid-label { background:#5a35d6; }
 .vid-note { margin:0 0 24px; color:var(--muted); font-size:.88rem; }
-.shots img { flex:none; width:220px; height:auto; aspect-ratio:1/2; border-radius:18px; scroll-snap-align:start; background:var(--card); border:1px solid var(--line); }
+.shots a { flex:none; display:block; border-radius:18px; scroll-snap-align:start; cursor:zoom-in; }
+.shots a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.shots img { display:block; width:220px; height:auto; aspect-ratio:1/2; border-radius:18px; background:var(--card); border:1px solid var(--line); }
+/* A screenshot opened large: the dialog fills the window; the picture as big as fits, with its caption. */
+.lightbox { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0;
+            background:transparent; color:#fff; overflow:hidden; }
+.lightbox[open] { display:flex; align-items:center; justify-content:center; }
+.lightbox::backdrop { background:rgba(12,8,28,.94); }
+body:has(.lightbox[open]) { overflow:hidden; }
+.lightbox figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:12px; }
+.lightbox img { display:block; max-width:calc(100vw - 160px); max-height:calc(100vh - 90px); max-height:calc(100dvh - 90px);
+                width:auto; height:auto; border-radius:22px; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+.lightbox figcaption { font-size:.95rem; color:#e9e5fa; text-align:center; padding:0 16px; }
+.lb-btn { position:absolute; width:48px; height:48px; padding:0; display:flex; align-items:center; justify-content:center; border-radius:50%;
+          border:1px solid rgba(255,255,255,.25); background:rgba(30,22,60,.75); color:#fff; cursor:pointer; }
+.lb-btn:hover { background:#5a35d6; }
+.lb-btn:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+.lb-close { top:16px; right:16px; }
+.lb-prev { left:20px; top:calc(50% - 24px); } .lb-next { right:20px; top:calc(50% - 24px); }
+/* Home: the whole card opens the app's page; its own links (Play, the video, privacy) keep theirs. */
+.app { position:relative; transition:border-color .15s, box-shadow .15s; }
+.app:hover { border-color:var(--accent); box-shadow:0 8px 24px rgba(42,21,133,.14); }
+.app h3 a::after { content:""; position:absolute; inset:0; border-radius:18px; }
+.app h3 a:focus-visible { outline:none; }
+.app:has(h3 a:focus-visible) { outline:2px solid var(--accent); outline-offset:3px; }
+.app a.chip, .app .watch, .app .links a { position:relative; z-index:1; }
+.watch { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; font-weight:600; text-decoration:none; }
+.watch svg { flex:none; width:26px; height:26px; }
+.watch:hover span { text-decoration:underline; }
 .shots:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:18px; }
 .about { padding:8px 24px 20px; }
 .about h2 { font-size:1.1rem; margin:26px 0 6px; }
@@ -86,21 +114,25 @@ code { font-size:.9em; background:var(--chip); padding:1px 5px; border-radius:5p
 .app h3 a { color:inherit; text-decoration:none; }
 @media (max-width:560px) { .hero { flex-direction:column; align-items:flex-start; gap:16px; padding-top:20px; } .hero svg, .hero img { width:84px; height:84px; }
   article { padding:4px 16px 16px; } .shots img { width:44vw; }
+  .lightbox figure { padding:68px 0 80px; }
+  .lightbox img { max-width:calc(100vw - 24px); max-height:calc(100vh - 200px); max-height:calc(100dvh - 200px); }
+  .lb-close { top:12px; right:12px; }
+  .lb-prev, .lb-next { top:auto; bottom:16px; } .lb-prev { left:calc(50% - 60px); } .lb-next { right:calc(50% - 60px); }
   .vid-label { left:10px; bottom:10px; gap:6px; padding:6px 14px 6px 10px; font-size:.85rem; } .vid-label svg { width:16px; height:16px; } }
 </style></head><body><div class="wrap"><section class="hero"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A35D6"/><stop offset="1" stop-color="#2A1585"/></linearGradient><linearGradient id="s" gradientUnits="userSpaceOnUse" x1="300" y1="690" x2="724" y2="334"><stop offset="0" stop-color="#FF8A2B"/><stop offset="1" stop-color="#FFC24A"/></linearGradient></defs><rect width="1024" height="1024" rx="232" fill="url(#g)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="92"><path d="M300 584 C300 702 424 718 478 604 L546 420 C600 306 724 322 724 440" stroke="url(#s)"/><path d="M300 716 V440 C300 322 424 306 478 420 L546 604 C600 718 724 702 724 584 V308" stroke="#fff"/></g></svg><div><h1>Nitya App Studio</h1><div class="bar"></div><p>Simple apps for every day. Small, private Android apps
 for everyday life in India.</p></div></section>
-<h2>Our apps</h2><div class="apps"><div class="app"><a class="icon" href="/kaalchakra/" tabindex="-1" aria-hidden="true"><img src="/assets/kaalchakra.png" alt="" width="64" height="64"></a>
+<h2>Our apps</h2><div class="apps"><div class="app"><img class="icon" src="/assets/kaalchakra.png" alt="" width="64" height="64">
 <h3><a href="/kaalchakra/">Kaalchakra</a> <span lang="hi">कालचक्र</span></h3>
-<p>Offline Hindu panchang: jump to any tithi, and see festivals and vrats for your city.</p><span class="chip">Coming soon on Google Play</span>
-<div class="links"><a href="/kaalchakra/">See the app</a> · <a href="/kaalchakra/privacy/">Privacy policy</a></div></div><div class="app"><a class="icon" href="/message-lens/" tabindex="-1" aria-hidden="true"><img src="/assets/message-lens.png" alt="" width="64" height="64"></a>
+<p>Offline Hindu panchang: jump to any tithi, and see festivals and vrats for your city.</p><a class="watch" href="https://www.youtube.com/watch?v=Chq2M9J-XD8" aria-label="Watch the video about Kaalchakra (1 min 10 s, on YouTube)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#5a35d6"/><path d="M10 7.8v8.4l6.6-4.2z" fill="#fff"/></svg><span>Watch the video · 1 min 10 s</span></a><span class="chip">Coming soon on Google Play</span>
+<div class="links"><a href="/kaalchakra/">See the app</a> · <a href="/kaalchakra/privacy/">Privacy policy</a></div></div><div class="app"><img class="icon" src="/assets/message-lens.png" alt="" width="64" height="64">
 <h3><a href="/message-lens/">Message Lens</a></h3>
-<p>Smart SMS: OTPs, bank alerts, bill reminders and spending, sorted on your phone.</p><span class="chip">Coming soon on Google Play</span>
-<div class="links"><a href="/message-lens/">See the app</a> · <a href="/message-lens/privacy/">Privacy policy</a></div></div><div class="app"><a class="icon" href="/nityam/" tabindex="-1" aria-hidden="true"><img src="/assets/nityam.png" alt="" width="64" height="64"></a>
+<p>Smart SMS: OTPs, bank alerts, bill reminders and spending, sorted on your phone.</p><a class="watch" href="https://www.youtube.com/watch?v=iya8kuCplMo" aria-label="Watch the video about Message Lens (1 min 7 s, on YouTube)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#5a35d6"/><path d="M10 7.8v8.4l6.6-4.2z" fill="#fff"/></svg><span>Watch the video · 1 min 7 s</span></a><span class="chip">Coming soon on Google Play</span>
+<div class="links"><a href="/message-lens/">See the app</a> · <a href="/message-lens/privacy/">Privacy policy</a></div></div><div class="app"><img class="icon" src="/assets/nityam.png" alt="" width="64" height="64">
 <h3><a href="/nityam/">Nityam</a> <span lang="hi">नित्यम्</span></h3>
-<p>Live with intention: habits, sleep, focus, mood and screen time in one calm daily view.</p><span class="chip">Coming soon on Google Play</span>
-<div class="links"><a href="/nityam/">See the app</a> · <a href="/nityam/privacy/">Privacy policy</a></div></div><div class="app"><a class="icon" href="/moneyglance/" tabindex="-1" aria-hidden="true"><img src="/assets/moneyglance.png" alt="" width="64" height="64"></a>
+<p>Live with intention: habits, sleep, focus, mood and screen time in one calm daily view.</p><a class="watch" href="https://www.youtube.com/watch?v=3jd2EQ8J-vU" aria-label="Watch the video about Nityam (57 s, on YouTube)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#5a35d6"/><path d="M10 7.8v8.4l6.6-4.2z" fill="#fff"/></svg><span>Watch the video · 57 s</span></a><span class="chip">Coming soon on Google Play</span>
+<div class="links"><a href="/nityam/">See the app</a> · <a href="/nityam/privacy/">Privacy policy</a></div></div><div class="app"><img class="icon" src="/assets/moneyglance.png" alt="" width="64" height="64">
 <h3><a href="/moneyglance/">MoneyGlance</a></h3>
-<p>Where is my money? Track spending, goals, investments and bills in one place.</p><span class="chip">Coming soon on Google Play</span>
+<p>Where is my money? Track spending, goals, investments and bills in one place.</p><a class="watch" href="https://www.youtube.com/watch?v=V3EBlRsFQBA" aria-label="Watch the video about MoneyGlance (1 min 23 s, on YouTube)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#5a35d6"/><path d="M10 7.8v8.4l6.6-4.2z" fill="#fff"/></svg><span>Watch the video · 1 min 23 s</span></a><span class="chip">Coming soon on Google Play</span>
 <div class="links"><a href="/moneyglance/">See the app</a> · <a href="/moneyglance/privacy/">Privacy policy</a></div></div></div>
 <h2>What every app promises</h2><ul class="promise">
 <li><b>Stays on your phone</b><span>None of our apps can go online: what you keep in them never leaves your phone.</span></li>

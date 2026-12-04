@@ -72,7 +72,35 @@ code { font-size:.9em; background:var(--chip); padding:1px 5px; border-radius:5p
              padding:10px 20px 10px 14px; border-radius:999px; font-size:1.05rem; font-weight:700; transition:background .15s; }
 .vid:hover .vid-label, .vid:focus-visible .vid-label { background:#5a35d6; }
 .vid-note { margin:0 0 24px; color:var(--muted); font-size:.88rem; }
-.shots img { flex:none; width:220px; height:auto; aspect-ratio:1/2; border-radius:18px; scroll-snap-align:start; background:var(--card); border:1px solid var(--line); }
+.shots a { flex:none; display:block; border-radius:18px; scroll-snap-align:start; cursor:zoom-in; }
+.shots a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.shots img { display:block; width:220px; height:auto; aspect-ratio:1/2; border-radius:18px; background:var(--card); border:1px solid var(--line); }
+/* A screenshot opened large: the dialog fills the window; the picture as big as fits, with its caption. */
+.lightbox { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0;
+            background:transparent; color:#fff; overflow:hidden; }
+.lightbox[open] { display:flex; align-items:center; justify-content:center; }
+.lightbox::backdrop { background:rgba(12,8,28,.94); }
+body:has(.lightbox[open]) { overflow:hidden; }
+.lightbox figure { margin:0; display:flex; flex-direction:column; align-items:center; gap:12px; }
+.lightbox img { display:block; max-width:calc(100vw - 160px); max-height:calc(100vh - 90px); max-height:calc(100dvh - 90px);
+                width:auto; height:auto; border-radius:22px; box-shadow:0 20px 60px rgba(0,0,0,.5); }
+.lightbox figcaption { font-size:.95rem; color:#e9e5fa; text-align:center; padding:0 16px; }
+.lb-btn { position:absolute; width:48px; height:48px; padding:0; display:flex; align-items:center; justify-content:center; border-radius:50%;
+          border:1px solid rgba(255,255,255,.25); background:rgba(30,22,60,.75); color:#fff; cursor:pointer; }
+.lb-btn:hover { background:#5a35d6; }
+.lb-btn:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+.lb-close { top:16px; right:16px; }
+.lb-prev { left:20px; top:calc(50% - 24px); } .lb-next { right:20px; top:calc(50% - 24px); }
+/* Home: the whole card opens the app's page; its own links (Play, the video, privacy) keep theirs. */
+.app { position:relative; transition:border-color .15s, box-shadow .15s; }
+.app:hover { border-color:var(--accent); box-shadow:0 8px 24px rgba(42,21,133,.14); }
+.app h3 a::after { content:""; position:absolute; inset:0; border-radius:18px; }
+.app h3 a:focus-visible { outline:none; }
+.app:has(h3 a:focus-visible) { outline:2px solid var(--accent); outline-offset:3px; }
+.app a.chip, .app .watch, .app .links a { position:relative; z-index:1; }
+.watch { align-self:flex-start; display:inline-flex; align-items:center; gap:8px; font-weight:600; text-decoration:none; }
+.watch svg { flex:none; width:26px; height:26px; }
+.watch:hover span { text-decoration:underline; }
 .shots:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:18px; }
 .about { padding:8px 24px 20px; }
 .about h2 { font-size:1.1rem; margin:26px 0 6px; }
@@ -86,16 +114,48 @@ code { font-size:.9em; background:var(--chip); padding:1px 5px; border-radius:5p
 .app h3 a { color:inherit; text-decoration:none; }
 @media (max-width:560px) { .hero { flex-direction:column; align-items:flex-start; gap:16px; padding-top:20px; } .hero svg, .hero img { width:84px; height:84px; }
   article { padding:4px 16px 16px; } .shots img { width:44vw; }
+  .lightbox figure { padding:68px 0 80px; }
+  .lightbox img { max-width:calc(100vw - 24px); max-height:calc(100vh - 200px); max-height:calc(100dvh - 200px); }
+  .lb-close { top:12px; right:12px; }
+  .lb-prev, .lb-next { top:auto; bottom:16px; } .lb-prev { left:calc(50% - 60px); } .lb-next { right:calc(50% - 60px); }
   .vid-label { left:10px; bottom:10px; gap:6px; padding:6px 14px 6px 10px; font-size:.85rem; } .vid-label svg { width:16px; height:16px; } }
 </style></head><body><div class="wrap"><header class="top"><a href="/"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A35D6"/><stop offset="1" stop-color="#2A1585"/></linearGradient><linearGradient id="s" gradientUnits="userSpaceOnUse" x1="300" y1="690" x2="724" y2="334"><stop offset="0" stop-color="#FF8A2B"/><stop offset="1" stop-color="#FFC24A"/></linearGradient></defs><rect width="1024" height="1024" rx="232" fill="url(#g)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="92"><path d="M300 584 C300 702 424 718 478 604 L546 420 C600 306 724 322 724 440" stroke="url(#s)"/><path d="M300 716 V440 C300 322 424 306 478 420 L546 604 C600 718 724 702 724 584 V308" stroke="#fff"/></g></svg>Nitya App Studio</a></header><section class="hero"><img src="/assets/kaalchakra.png" alt="" width="112" height="112"><div>
 <h1>Kaalchakra <span lang="hi">कालचक्र</span></h1><div class="bar"></div><p>Offline Hindu panchang: jump to any tithi, festivals, vrats for your city.</p>
 <p class="cta"><span class="chip">Coming soon on Google Play</span><a href="/kaalchakra/privacy/">Privacy policy</a></p></div></section>
 <div class="gallery more-right"><button class="nav prev" type="button" aria-label="Previous screenshots" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-<div class="shots" tabindex="0" role="region" aria-label="Screenshots of Kaalchakra"><img src="/assets/kaalchakra/01.webp" alt="Today&#x27;s panchang: Tithi, nakshatra and festivals, in 22 languages" width="220" height="440"><img src="/assets/kaalchakra/02.webp" alt="Find any tithi, instantly: Choose a masa, paksha and tithi" width="220" height="440"><img src="/assets/kaalchakra/03.webp" alt="Choghadiya and important times: Rahu Kaal, Abhijit and more, for your city" width="220" height="440"><img src="/assets/kaalchakra/04.webp" alt="The whole month at a glance: Date and tithi in every day" width="220" height="440" loading="lazy"><img src="/assets/kaalchakra/05.webp" alt="Print the month: Or share it as a picture or a PDF" width="220" height="440" loading="lazy"><img src="/assets/kaalchakra/06.webp" alt="Festivals for the whole year: With a quiet reminder when you want one" width="220" height="440" loading="lazy"><img src="/assets/kaalchakra/07.webp" alt="Muhurtas for big days: Wedding, house-warming, property and vehicle" width="220" height="440" loading="lazy"><img src="/assets/kaalchakra/08.webp" alt="On your home screen: The month and its tithis, at a glance" width="220" height="440" loading="lazy"></div>
+<div class="shots" tabindex="0" role="region" aria-label="Screenshots of Kaalchakra"><a href="/assets/kaalchakra/01-large.webp" aria-label="Open screenshot 1 larger"><img src="/assets/kaalchakra/01.webp" alt="Today&#x27;s panchang: Tithi, nakshatra and festivals, in 22 languages" width="220" height="440"></a><a href="/assets/kaalchakra/02-large.webp" aria-label="Open screenshot 2 larger"><img src="/assets/kaalchakra/02.webp" alt="Find any tithi, instantly: Choose a masa, paksha and tithi" width="220" height="440"></a><a href="/assets/kaalchakra/03-large.webp" aria-label="Open screenshot 3 larger"><img src="/assets/kaalchakra/03.webp" alt="Choghadiya and important times: Rahu Kaal, Abhijit and more, for your city" width="220" height="440"></a><a href="/assets/kaalchakra/04-large.webp" aria-label="Open screenshot 4 larger"><img src="/assets/kaalchakra/04.webp" alt="The whole month at a glance: Tithi, festivals and vrats in every day" width="220" height="440" loading="lazy"></a><a href="/assets/kaalchakra/05-large.webp" aria-label="Open screenshot 5 larger"><img src="/assets/kaalchakra/05.webp" alt="Print the month: Or share it as a picture or a PDF" width="220" height="440" loading="lazy"></a><a href="/assets/kaalchakra/06-large.webp" aria-label="Open screenshot 6 larger"><img src="/assets/kaalchakra/06.webp" alt="Festivals for the whole year: With a quiet reminder when you want one" width="220" height="440" loading="lazy"></a><a href="/assets/kaalchakra/07-large.webp" aria-label="Open screenshot 7 larger"><img src="/assets/kaalchakra/07.webp" alt="Muhurtas for big days: Wedding, house-warming, property and vehicle" width="220" height="440" loading="lazy"></a><a href="/assets/kaalchakra/08-large.webp" aria-label="Open screenshot 8 larger"><img src="/assets/kaalchakra/08.webp" alt="On your home screen: The month, its festivals and what&#x27;s next" width="220" height="440" loading="lazy"></a></div>
 <button class="nav next" type="button" aria-label="Next screenshots"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <p class="hint">Swipe to see all 8 screenshots →</p>
 <a class="vid" href="https://www.youtube.com/watch?v=Chq2M9J-XD8" data-yt="Chq2M9J-XD8" aria-label="Play the video about Kaalchakra (1 min 10 s, YouTube)"><img src="/assets/kaalchakra/video.webp" alt="" width="960" height="540" loading="lazy"><span class="vid-label"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg>Watch the video · 1 min 10 s</span></a><p class="vid-note">The video plays from YouTube once you press play.</p><article class="about"><p>Kaalchakra (कालचक्र) is a clean, fast Indian calendar that works completely offline.</p><p>Every date is calculated on your phone for your own city, so sunrise, tithi, nakshatra and festival dates match where you live, not a distant reference city.</p><h2>Today at a glance</h2><ul><li>Date, weekday and lunar date (masa, paksha, tithi) with the Shaka or Vikram Samvat year</li><li>Moon phase with how much of the moon is lit</li><li>Panchang: tithi, nakshatra, yoga and karana, with their ending times</li><li>Important times: sunrise, sunset, moonrise, moonset, Brahma muhurta and Abhijit</li><li>Rahu Kaal, Yamaganda, Gulika, Durmuhurtam and Varjyam</li><li>Choghadiya for the day and night, with the current one highlighted</li><li>Share the day&#x27;s panchang as a picture on WhatsApp</li></ul><h2>Festivals and vrats</h2><ul><li>Over 180 festivals and vrats across the traditions, including Ekadashi, Sankashti Chaturthi, Pradosh and Purnima</li><li>Each festival shows its lunar date, a short description and the right time window for your city (madhyahna, pradosh, nishita, moonrise, parana)</li><li>Regional calendars for Maharashtra, North India, Andhra Pradesh &amp; Telangana, Karnataka, Gujarat, Tamil Nadu, Bengal, Kerala, Odisha, Assam, Punjab, Nepal, Manipur, Mithila, Goa, Kashmir, Jammu, Sindhi, Bodo and Santal</li><li>Search festivals by name, in your language or in English</li><li>Add another tradition&#x27;s festivals to your list, e.g. North Indian festivals beside Maharashtra&#x27;s</li><li>Dates checked against published panchangs and government holiday lists for most traditions</li><li>Muhurta days for weddings, house-warming, property and vehicles</li></ul><h2>Your tradition, your language</h2><ul><li>22 languages: Marathi, Hindi and English, and in beta Telugu, Kannada, Gujarati, Tamil, Bengali, Malayalam, Odia, Assamese, Punjabi, Nepali, Konkani, Maithili, Kashmiri, Sindhi, Bodo, Dogri, Manipuri, Santali and Sanskrit</li><li>Amanta or Purnimanta months, Shaka or Vikram Samvat, set by regional tradition</li><li>Language and tradition are separate, so you can use Marathi with the North Indian calendar, or English with the Gujarati one</li><li>Native-script numerals or regular digits</li><li>Over 700 places across India and 105 cities abroad, or your own location for exact sunrise and timings</li><li>Jump to any date, or to any tithi: &quot;Kartik Shukla Ekadashi 2027&quot; opens that day</li></ul><h2>Gentle reminders</h2><ul><li>Remind yourself on the day, days before, at moonrise or at parana time</li><li>One-off or every year, with your own note</li><li>Yearly by tithi, for birthdays and shraddha: &quot;Ashvin Krishna 3&quot; every year</li><li>Quiet festival alerts, the day before and on the day; turn them off any time</li><li>Import your office&#x27;s holiday list and see the long weekends</li></ul><h2>Home-screen widgets</h2><ul><li>Today&#x27;s date, lunar date and the next festival; resizes to fit</li><li>A compact panchang: today&#x27;s tithi, nakshatra and Rahu Kaal</li><li>The whole month, with tithis and festivals</li></ul><h2>Private by design</h2><ul><li>No internet permission, no account, no ads, no tracking</li><li>Your location is used only when you ask, is saved only on your phone, and never leaves it</li></ul><p>Light theme by default; dark, or follow your phone, in Settings.</p></article>
-<h2>More from Nitya App Studio</h2><div class="more"><a href="/message-lens/"><img src="/assets/message-lens.png" alt="" width="40" height="40">Message Lens</a><a href="/nityam/"><img src="/assets/nityam.png" alt="" width="40" height="40">Nityam</a><a href="/moneyglance/"><img src="/assets/moneyglance.png" alt="" width="40" height="40">MoneyGlance</a></div><script>document.querySelectorAll('.gallery').forEach(function (g) {
+<h2>More from Nitya App Studio</h2><div class="more"><a href="/message-lens/"><img src="/assets/message-lens.png" alt="" width="40" height="40">Message Lens</a><a href="/nityam/"><img src="/assets/nityam.png" alt="" width="40" height="40">Nityam</a><a href="/moneyglance/"><img src="/assets/moneyglance.png" alt="" width="40" height="40">MoneyGlance</a></div><dialog class="lightbox" aria-label="Screenshot">
+<button class="lb-btn lb-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+<button class="lb-btn lb-prev" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<figure><img src="" alt=""><figcaption></figcaption></figure>
+<button class="lb-btn lb-next" type="button" aria-label="Next screenshot"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></dialog>
+<script>(function () {
+  var d = document.querySelector('.lightbox'); if (!d || !d.showModal) return;
+  var links = [].slice.call(document.querySelectorAll('.shots a')), big = d.querySelector('img'), cap = d.querySelector('figcaption'), i = 0, x0 = null;
+  function show(n) {
+    i = (n + links.length) % links.length;
+    var small = links[i].querySelector('img');
+    big.src = links[i].href; big.alt = small.alt; cap.textContent = small.alt + ' · ' + (i + 1) + ' of ' + links.length;
+  }
+  links.forEach(function (a, n) { a.addEventListener('click', function (e) { e.preventDefault(); show(n); d.showModal(); }); });
+  d.querySelector('.lb-prev').addEventListener('click', function () { show(i - 1); });
+  d.querySelector('.lb-next').addEventListener('click', function () { show(i + 1); });
+  d.querySelector('.lb-close').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d || e.target.tagName === 'FIGURE') d.close(); });
+  d.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+  });
+  d.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  d.addEventListener('touchend', function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+  });
+  d.addEventListener('close', function () { links[i].focus({ preventScroll: true }); links[i].scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+})();</script><script>document.querySelectorAll('.gallery').forEach(function (g) {
   var s = g.querySelector('.shots'), p = g.querySelector('.prev'), n = g.querySelector('.next');
   function update() {
     var l = s.scrollLeft > 4, r = s.scrollLeft + s.clientWidth < s.scrollWidth - 4;
