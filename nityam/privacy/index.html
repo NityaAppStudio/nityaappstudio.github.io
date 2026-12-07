@@ -21,6 +21,7 @@ header.top svg { width:32px; height:32px; }
 .hero svg { width:112px; height:112px; flex:none; border-radius:26px; box-shadow:0 10px 30px rgba(42,21,133,.25); }
 .hero h1 { font-size:clamp(2rem,6vw,3rem); line-height:1.1; margin:0 0 6px; letter-spacing:-.02em; }
 .hero p { margin:0; color:var(--muted); font-size:1.15rem; }
+.hero p.tagline, .app p.tagline { color:var(--deep); font-weight:600; margin:0 0 4px; }
 .bar { width:56px; height:6px; border-radius:3px; background:linear-gradient(90deg,#ff8a2b,#ffc24a); margin:12px 0; }
 h2 { font-size:1.35rem; margin:40px 0 14px; color:var(--deep); }
 .apps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:16px; }
@@ -155,6 +156,10 @@ body:has(.lightbox[open]) { overflow:hidden; }
 <td>To show screen time, the apps you use and your phone-free mornings and evenings, from Android's own usage statistics. For each day Nityam keeps the totals, an estimate of unlocks, the times the phone was in use, and for each app its name, total time and number of opens. It reads these when you open the app and about twice a day in the background, because Android keeps the details for only about a week.</td>
 </tr>
 <tr>
+<td><strong>Approximate location</strong> (only if you tap <em>Use my current location</em>)</td>
+<td>To work out sunrise and sunset where you are. Read once; only the coordinates are kept, on your phone.</td>
+</tr>
+<tr>
 <td><strong>Notifications</strong></td>
 <td>Habit and to-do reminders, the focus timer, bedtime and supplement reminders you turn on.</td>
 </tr>
@@ -174,7 +179,7 @@ body:has(.lightbox[open]) { overflow:hidden; }
 </table>
 <p>Nityam never writes to Health Connect and reads no other health data. Health and sleep data are used only to show you your own day; they are never used for advertising and never given to anyone. The use of information received from Health Connect adheres to the Health Connect Permissions policy, including the Limited Use requirements.</p>
 <p><strong>Photos.</strong> A check-in photo is taken with your phone's own camera app and kept in Nityam's private storage. Nityam has no camera permission and does not read your gallery.</p>
-<p><strong>City.</strong> You can pick a city from a list so sunrise times are right. Nityam has no location permission.</p>
+<p><strong>Your place.</strong> For sunrise and sunset you pick a place from a list of about 900, or tap <em>Use my current location</em>. Then Android asks once for approximate location; it is read once, only its coordinates are kept, on your phone, and it is never read in the background or sent anywhere.</p>
 <h2>What is stored, and where</h2>
 <p>Habits and check-ins (with optional photos), sleep (including imported nights), exercise, water, tea, sunlight, meals, supplements, mood and journal notes, focus sessions, recreation, to-dos, day types, phone-usage totals and your settings are kept in the app's private storage on this phone. Android's automatic cloud backup is turned off for this app.</p>
 <h2>Backups and exports</h2>
