@@ -126,7 +126,7 @@ body:has(.lightbox[open]) { overflow:hidden; }
   .lb-prev, .lb-next { top:auto; bottom:16px; } .lb-prev { left:calc(50% - 60px); } .lb-next { right:calc(50% - 60px); }
   .vid-label { left:10px; bottom:10px; gap:6px; padding:6px 14px 6px 10px; font-size:.85rem; } .vid-label svg { width:16px; height:16px; } }
 </style></head><body><div class="wrap"><header class="top"><a href="/"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A35D6"/><stop offset="1" stop-color="#2A1585"/></linearGradient><linearGradient id="s" gradientUnits="userSpaceOnUse" x1="300" y1="690" x2="724" y2="334"><stop offset="0" stop-color="#FF8A2B"/><stop offset="1" stop-color="#FFC24A"/></linearGradient></defs><rect width="1024" height="1024" rx="232" fill="url(#g)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="92"><path d="M300 584 C300 702 424 718 478 604 L546 420 C600 306 724 322 724 440" stroke="url(#s)"/><path d="M300 716 V440 C300 322 424 306 478 420 L546 604 C600 718 724 702 724 584 V308" stroke="#fff"/></g></svg>Nitya App Studio</a></header><article><h1>MoneyGlance — Privacy Policy</h1>
-<p><em>Last updated: 3 December 2026</em></p>
+<p><em>Last updated: 17 December 2026</em></p>
 <p>MoneyGlance ("Where is my money?") is a personal finance app by Nitya App Studio. This policy explains what
 happens to your information when you use the app.</p>
 <h2>The short version</h2>
@@ -135,8 +135,10 @@ choose. MoneyGlance has no account, no server and no ads, and it does not have i
 It does not connect to your bank. We never see your data.</p>
 <h2>What the app stores, and where</h2>
 <ul>
-<li><strong>Your entries:</strong> expenses, refunds, income, investments, money lent or borrowed, bills, budgets,
-  categories, merchants and vehicle logs. They are stored in a database on your phone only.</li>
+<li><strong>Your entries:</strong> expenses, refunds, income, investments, transfers between your own accounts, money lent or
+  borrowed (including what you paid for someone who pays it back, and their name), bills, budgets, categories, merchants
+  and vehicle logs, and the bank accounts, cards and wallets you add (a name and the last digits only; nothing connects
+  to a bank). They are stored in a database on your phone only.</li>
 <li><strong>Your settings:</strong> for example the reminder day, theme, app-lock choice and the dollar rate you set for card spends
   in dollars. These are also on your phone only.</li>
 <li>Android's own cloud backup is <strong>turned off</strong> for MoneyGlance, so your financial data is not copied to
@@ -153,7 +155,10 @@ It does not connect to your bank. We never see your data.</p>
   finds (amount, merchant, date, account or card ending, due date, and a vehicle number in FASTag or e-challan messages): clear spends at shops it knows are saved
   with their category, anything unclear in a new message waits for you to confirm, older messages you chose to add are
   saved straight away (unclear spends as Uncategorised, to sort later), and you can change or delete any entry. <strong>The
-  message text is never stored, and nothing is sent anywhere</strong>: the app has no internet permission. Turn it
+  message text is never stored, and nothing is sent anywhere</strong>: the app has no internet permission. For each message it
+  read, it keeps which message it was (the sender and the time, never the text): on an entry, to show you where it came
+  from; for a message it read but didn't add (money between your own accounts, a card bill payment, a second text of a
+  payment already noted), with the reason, under Settings › Messages set aside. Turn it
   off in Settings → Privacy, or remove the SMS permission in Android settings.</li>
 <li><strong>Sharing a message:</strong> if you <em>share</em> a bank message to MoneyGlance, or paste one in, the app reads only
   that text, in memory, to fill in the amount, merchant and date. The message itself is never saved.</li>
