@@ -3,27 +3,28 @@
 <title>Message Lens · Nitya App Studio</title><meta name="description" content="Smart SMS: OTPs, bank alerts, bill reminders &amp; spending — private, on-device.">
 <link rel="canonical" href="https://nityaappstudio.com/message-lens/"><link rel="icon" href="/assets/logo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/logo-180.png">
 <meta property="og:title" content="Message Lens · Nitya App Studio"><meta property="og:description" content="Smart SMS: OTPs, bank alerts, bill reminders &amp; spending — private, on-device.">
-<meta property="og:image" content="https://nityaappstudio.com/assets/message-lens/banner.jpg"><meta property="og:url" content="https://nityaappstudio.com/message-lens/"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://nityaappstudio.com/assets/message-lens/banner.jpg"><meta property="og:url" content="https://nityaappstudio.com/message-lens/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@MessageLens">
 <style>
 :root { --bg:#f7f6fc; --card:#ffffff; --fg:#1f1b33; --muted:#565172; --accent:#5a35d6; --deep:#2a1585; --line:#e4e0f0;
         --chip:#efeafd; --saffron:#e0731b; color-scheme:light; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg:#110f1c; --card:#1b1830; --fg:#f2f0fa; --muted:#bdb7d6; --accent:#a493ff; --deep:#d6ceff; --line:#2d2948; --chip:#28224a; --saffron:#ffb25e; color-scheme:dark; } }
 * { box-sizing:border-box; }
-html { -webkit-text-size-adjust:100%; }
-body { margin:0; background:var(--bg); color:var(--fg); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif; }
+/* The site fills the screen: text grows a little with it, and wide screens get more columns, not wider lines (user, 22 Dec 2026). */
+html { -webkit-text-size-adjust:100%; font-size:clamp(16px,13.5px + .2vw,21px); }
+body { margin:0; background:var(--bg); color:var(--fg); font:1.03rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif; }
 a { color:var(--accent); }
-.wrap { max-width:880px; margin:0 auto; padding:0 16px; }
-header.top { display:flex; align-items:center; gap:10px; padding:18px 0; }
+.wrap { max-width:2400px; margin:0 auto; padding:0 clamp(14px,3.2vw,80px); }
+header.top { display:flex; align-items:center; gap:10px; padding:12px 0; }
 header.top a { display:flex; align-items:center; gap:10px; color:var(--fg); text-decoration:none; font-weight:700; }
 header.top svg { width:32px; height:32px; }
-.hero { padding:40px 0 28px; display:flex; gap:28px; align-items:center; }
+.hero { padding:20px 0 20px; display:flex; gap:28px; align-items:center; }
 .hero svg { width:112px; height:112px; flex:none; border-radius:26px; box-shadow:0 10px 30px rgba(42,21,133,.25); }
 .hero h1 { font-size:clamp(2rem,6vw,3rem); line-height:1.1; margin:0 0 6px; letter-spacing:-.02em; }
 .hero p { margin:0; color:var(--muted); font-size:1.15rem; }
 .hero p.tagline, .app p.tagline { color:var(--deep); font-weight:600; margin:0 0 4px; }
 .bar { width:56px; height:6px; border-radius:3px; background:linear-gradient(90deg,#ff8a2b,#ffc24a); margin:12px 0; }
-h2 { font-size:1.35rem; margin:40px 0 14px; color:var(--deep); }
+h2 { font-size:1.3rem; margin:26px 0 10px; color:var(--deep); }
 .apps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:16px; }
 .app { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:20px; display:flex; flex-direction:column; gap:10px; }
 .app img { width:64px; height:64px; border-radius:16px; display:block; }
@@ -37,10 +38,10 @@ h2 { font-size:1.35rem; margin:40px 0 14px; color:var(--deep); }
 .promise li { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
 .promise b { display:block; }
 .promise span { color:var(--muted); font-size:.95rem; }
-footer { margin:48px 0 32px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:.92rem; }
+footer { margin:26px 0 20px; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:.92rem; }
 article { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:8px 24px 24px; margin:8px 0 0; }
 article h1 { font-size:1.8rem; line-height:1.2; color:var(--deep); }
-article h2 { margin-top:32px; }
+article h2 { margin-top:24px; }
 article .table, article table { display:block; overflow-x:auto; }
 table { border-collapse:collapse; font-size:.95rem; margin:8px 0; }
 th, td { text-align:left; vertical-align:top; padding:9px 12px; border-bottom:1px solid var(--line); }
@@ -75,7 +76,7 @@ code { font-size:.9em; background:var(--chip); padding:1px 5px; border-radius:5p
 .vid-note { margin:0 0 24px; color:var(--muted); font-size:.88rem; }
 .shots a { flex:none; display:block; border-radius:18px; scroll-snap-align:start; cursor:zoom-in; }
 .shots a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-.shots img { display:block; width:220px; height:auto; aspect-ratio:1/2; border-radius:18px; background:var(--card); border:1px solid var(--line); }
+.shots img { display:block; width:clamp(200px,14.5vw,330px); height:auto; aspect-ratio:1/2; border-radius:18px; background:var(--card); border:1px solid var(--line); }
 /* A screenshot opened large: the dialog fills the window; the picture as big as fits, with its caption. */
 .lightbox { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:0; border:0;
             background:transparent; color:#fff; overflow:hidden; }
@@ -104,7 +105,7 @@ body:has(.lightbox[open]) { overflow:hidden; }
 .watch:hover span { text-decoration:underline; }
 .shots:focus-visible { outline:2px solid var(--accent); outline-offset:4px; border-radius:18px; }
 .about { padding:8px 24px 20px; }
-.about h2 { font-size:1.1rem; margin:26px 0 6px; }
+.about h2 { font-size:1.1rem; margin:18px 0 4px; }
 .about ul { margin:0; padding-left:1.2em; }
 .about li { margin:4px 0; }
 .about li::marker { color:var(--saffron); }
@@ -118,14 +119,41 @@ body:has(.lightbox[open]) { overflow:hidden; }
           color:var(--fg); text-decoration:none; font-weight:600; }
 .more img { width:40px; height:40px; border-radius:10px; }
 .app h3 a { color:inherit; text-decoration:none; }
-@media (max-width:560px) { .hero { flex-direction:column; align-items:flex-start; gap:16px; padding-top:20px; } .hero svg, .hero img { width:84px; height:84px; }
-  article { padding:4px 16px 16px; } .shots img { width:44vw; }
+/* Wide screens. p-home, p-app, p-read, p-switch: the kind of page (page_kind). */
+.about h2 { break-after:avoid; } .about li, .about p { break-inside:avoid; } .about li:first-child { break-after:avoid; } .about li:last-child { break-before:avoid; }
+.faq { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr)); gap:8px; align-items:start; }
+.faq details { margin:0; }
+@media (min-width:900px) {
+  .p-app { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); column-gap:clamp(24px,3vw,64px); }
+  .p-app > * { grid-column:1/-1; min-width:0; }
+  .p-app:has(.vid) > .hero { grid-column:1; grid-row:2/span 2; padding:0; }
+  .p-app > .vid { grid-column:2; grid-row:2; max-width:none; margin:0 0 6px; }
+  .p-app > .vid-note { grid-column:2; grid-row:3; margin:0; }
+  .p-app > .gallery { margin:18px 0 6px; }
+  .p-app .about { columns:20rem; column-gap:clamp(28px,3vw,56px); padding:18px 26px; }
+  .p-app .about > :first-child { margin-top:0; }
+  .p-home .apps { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .p-read article { columns:2; column-gap:clamp(32px,4vw,72px); column-rule:1px solid var(--line); padding:20px 28px; }
+  .p-read article .lead { column-span:all; }
+  .p-read article section { break-inside:avoid; padding-bottom:14px; }
+  .p-read article section h2 { margin:0 0 8px; }
+  .p-read article section > :last-child { margin-bottom:0; }
+}
+@media (min-width:1200px) { .p-home .apps { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media (min-width:1700px) { .p-app { grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); } }
+@media (max-width:560px) { .hero { display:block; padding:8px 0 14px; } .hero::after { content:""; display:block; clear:both; }
+  .hero svg, .hero img { float:left; width:68px; height:68px; border-radius:17px; margin:2px 14px 10px 0; } .hero p { clear:both; font-size:1.05rem; }
+  .app { display:grid; grid-template-columns:auto minmax(0,1fr); gap:7px 14px; align-items:center; padding:15px; } .app > * { grid-column:1/-1; justify-self:start; }
+  .app > .icon { grid-column:1; width:52px; height:52px; border-radius:13px; } .app > h3 { grid-column:2; }
+  th, td { padding:7px 8px; }
+  .bar { margin:8px 0 0; overflow:hidden; } .cta { gap:8px 14px; margin-top:12px !important; }
+  article { padding:2px 15px 14px; } .shots img { width:44vw; }
   .lightbox figure { padding:68px 0 80px; }
   .lightbox img { max-width:calc(100vw - 24px); max-height:calc(100vh - 200px); max-height:calc(100dvh - 200px); }
   .lb-close { top:12px; right:12px; }
   .lb-prev, .lb-next { top:auto; bottom:16px; } .lb-prev { left:calc(50% - 60px); } .lb-next { right:calc(50% - 60px); }
   .vid-label { left:10px; bottom:10px; gap:6px; padding:6px 14px 6px 10px; font-size:.85rem; } .vid-label svg { width:16px; height:16px; } }
-</style></head><body><div class="wrap"><header class="top"><a href="/"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A35D6"/><stop offset="1" stop-color="#2A1585"/></linearGradient><linearGradient id="s" gradientUnits="userSpaceOnUse" x1="300" y1="690" x2="724" y2="334"><stop offset="0" stop-color="#FF8A2B"/><stop offset="1" stop-color="#FFC24A"/></linearGradient></defs><rect width="1024" height="1024" rx="232" fill="url(#g)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="92"><path d="M300 584 C300 702 424 718 478 604 L546 420 C600 306 724 322 724 440" stroke="url(#s)"/><path d="M300 716 V440 C300 322 424 306 478 420 L546 604 C600 718 724 702 724 584 V308" stroke="#fff"/></g></svg>Nitya App Studio</a></header><section class="hero"><img src="/assets/message-lens.png" alt="" width="112" height="112"><div>
+</style></head><body><div class="wrap p-app"><header class="top"><a href="/"><svg viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5A35D6"/><stop offset="1" stop-color="#2A1585"/></linearGradient><linearGradient id="s" gradientUnits="userSpaceOnUse" x1="300" y1="690" x2="724" y2="334"><stop offset="0" stop-color="#FF8A2B"/><stop offset="1" stop-color="#FFC24A"/></linearGradient></defs><rect width="1024" height="1024" rx="232" fill="url(#g)"/><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="92"><path d="M300 584 C300 702 424 718 478 604 L546 420 C600 306 724 322 724 440" stroke="url(#s)"/><path d="M300 716 V440 C300 322 424 306 478 420 L546 604 C600 718 724 702 724 584 V308" stroke="#fff"/></g></svg>Nitya App Studio</a></header><section class="hero"><img src="/assets/message-lens.png" alt="" width="112" height="112"><div>
 <h1>Message Lens</h1><div class="bar"></div><p>Smart SMS: OTPs, bank alerts, bill reminders &amp; spending — private, on-device.</p>
 <p class="cta"><span class="chip">Coming soon on Google Play</span><a class="early" href="mailto:nitya.mobile.dev@gmail.com?subject=Early%20access%3A%20Message%20Lens">Try it before launch</a><a href="/message-lens/privacy/">Privacy policy</a><a href="/message-lens/sms-organizer/">Leaving SMS Organizer? How to switch</a></p></div></section>
 <div class="gallery more-right"><button class="nav prev" type="button" aria-label="Previous screenshots" hidden><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -186,4 +214,4 @@ body:has(.lightbox[open]) { overflow:hidden; }
     v.replaceChildren(f); v.removeAttribute('href'); v.removeAttribute('aria-label');
   });
 });</script>
-<footer>© 2026 Nitya App Studio · <a href="mailto:nitya.mobile.dev@gmail.com">nitya.mobile.dev@gmail.com</a></footer></div></body></html>
+<footer>© 2026 Nitya App Studio · <a href="mailto:nitya.mobile.dev@gmail.com">nitya.mobile.dev@gmail.com</a> · On X: <a href="https://x.com/MessageLens" rel="me">@MessageLens</a>, <a href="https://x.com/NityaAppStudio" rel="me">@NityaAppStudio</a></footer></div></body></html>
